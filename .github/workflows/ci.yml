@@ -49,6 +49,9 @@ jobs:
       - name: Update kubeconfig for EKS
         run: aws eks update-kubeconfig --region us-east-1 --name demo-eks
 
+      - name: Apply Kubernetes manifest
+        run: kubectl apply -f pod.yaml
+
       - name: List running pods
         run: kubectl get pods
 
